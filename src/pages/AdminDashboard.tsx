@@ -580,14 +580,15 @@ const AdminDashboard = () => {
 
   const menuItems = [
     { id: 'overview', label: 'نظرة عامة', icon: LayoutDashboard },
-    { id: 'stores', label: 'إدارة المتاجر', icon: Store },
-    { id: 'subscriptions', label: 'الاشتراكات', icon: CreditCard },
-    { id: 'recharge', label: 'طلبات الشحن', icon: Wallet },
-    { id: 'withdrawals', label: 'طلبات السحب', icon: ArrowUpFromLine },
+    { id: 'stores', label: 'إدارة المتاجر', icon: Store, badge: storesList.length },
+    { id: 'users', label: 'إدارة المستخدمين', icon: Users, badge: usersList.length },
+    { id: 'subscriptions', label: 'الاشتراكات', icon: CreditCard, badge: subscriptionPlans.length },
+    { id: 'recharge', label: 'طلبات الشحن', icon: Wallet, badge: rechargeRequests.filter(r => r.status === 'pending').length },
+    { id: 'withdrawals', label: 'طلبات السحب', icon: ArrowUpFromLine, badge: withdrawalRequests.filter(w => w.status === 'pending').length },
     { id: 'admin_wallet', label: 'محفظة الإدارة', icon: Wallet },
     { id: 'marketing', label: 'إدارة التسويق', icon: Gift },
-    { id: 'marketers', label: 'المسوقون', icon: Users },
-    { id: 'templates', label: 'القوالب', icon: LayoutTemplate },
+    { id: 'marketers', label: 'المسوقون', icon: Users, badge: marketersList.length },
+    { id: 'templates', label: 'القوالب', icon: LayoutTemplate, badge: templatesList.length },
   ];
 
   const getStatusStyle = (status: string) => {
@@ -669,20 +670,31 @@ const AdminDashboard = () => {
         </div>
 
         {/* NAV ITEMS */}
-        <div className="flex-1 overflow-y-auto py-4 pl-0 space-y-1">
+        <div className="flex-1 overflow-y-auto py-4 px-3 space-y-1.5" dir="rtl">
           {menuItems.map(item => {
             const active = activeSection === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => { setActiveSection(item.id); setIsMobileSidebarOpen(false); }}
-                className={`w-full flex items-center gap-3.5 px-6 py-3.5 transition-all font-bold text-sm
+                className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl transition-all font-bold text-sm
                 ${active
-                    ? 'bg-purple-50 text-purple-600 dark:bg-purple-500/10 dark:text-purple-400 border-r-4 border-purple-600'
-                    : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900 dark:hover:bg-white/5 dark:hover:text-white border-r-4 border-transparent dark:text-white dark:bg-[#0f172a]'}`}
+                    ? 'bg-purple-600/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 shadow-sm font-extrabold'
+                    : 'text-gray-600 hover:bg-gray-100/80 dark:text-gray-300 dark:hover:bg-white/5 border border-transparent'}`}
               >
-                <item.icon className="w-5 h-5 opacity-90" strokeWidth={active ? 2.5 : 2} />
-                <span>{item.label}</span>
+                <div className="flex items-center gap-3">
+                  <item.icon className={`w-5 h-5 ${active ? 'text-purple-600 dark:text-purple-400 scale-110' : 'text-gray-400 dark:text-slate-400'} transition-transform`} strokeWidth={active ? 2.5 : 2} />
+                  <span>{item.label}</span>
+                </div>
+                {item.badge !== undefined && item.badge > 0 && (
+                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black ${
+                    active 
+                      ? 'bg-purple-600 text-white shadow-md' 
+                      : 'bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300'
+                  }`}>
+                    {item.badge}
+                  </span>
+                )}
               </button>
             );
           })}
