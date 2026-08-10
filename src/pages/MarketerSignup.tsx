@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, Mail, Lock, User, Phone, Moon, Sun } from "lucide-react";
+import { ArrowRight, Mail, Lock, User, Phone, Moon, Sun, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "../lib/supabase";
 import { useTheme } from "../hooks/useTheme";
@@ -31,99 +31,105 @@ const MarketerSignup = () => {
     const phoneClean = phone.trim();
     const emailClean = email.trim().toLowerCase();
 
-    // التحقق من عدم تكرار رقم الهاتف أو الإيميل
+    setIsLoading(true);
+
     try {
+      // Step 1: Check for duplicates
       const [{ data: existingPhone }, { data: existingEmail }] = await Promise.all([
         supabase.from('marketers').select('id').eq('phone', phoneClean).maybeSingle(),
         supabase.from('marketers').select('id').eq('email', emailClean).maybeSingle(),
       ]);
+
       if (existingPhone) {
         toast.error("رقم الهاتف مسجل بالفعل لحساب مسوق آخر");
-        return;
-      }
-      if (existingEmail) {
-        toast.error("البريد الإلكتروني مسجل بالفعل لحساب مسوق آخر");
-        return;
-      }
-    } catch (_) {}
-
-    setIsLoading(true);
-    try {
-      const { data, error } = await supabase.auth.signUp({
-        email: emailClean,
-        password: password
-      });
-
-      if (error) {
-        const errorMsg = error.message;
-        // إذا كان المستخدم موجوداً في auth لكن بدون سجل مسوق، نحاول تسجيل الدخول
-        if (errorMsg.includes("already registered") || errorMsg.includes("User already exists")) {
-          const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
-            email: emailClean,
-            password: password
-          });
-          if (signInError || !signInData.session) {
-            toast.error("هذا البريد الإلكتروني مسجل بكلمة مرور مختلفة. يرجى تسجيل الدخول.");
-            setIsLoading(false);
-            return;
-          }
-          // تابع تسجيل بيانات المسوق بعد تسجيل الدخول الناجح
-          const existingUserId = signInData.session.user.id;
-          const referralCodeFallback = Math.random().toString(36).substring(2, 10).toUpperCase();
-          const { error: mErr } = await supabase.from('marketers').upsert({
-            id: existingUserId,
-            email: emailClean,
-            name_ar: nameAr.trim(),
-            name_en: nameEn.trim(),
-            phone: phoneClean,
-            referral_code: referralCodeFallback,
-          });
-          if (mErr) {
-            console.error("Marketer save error:", mErr);
-            toast.error("حدث خطأ أثناء حفظ بيانات المسوق: " + mErr.message);
-            setIsLoading(false);
-            return;
-          }
-          toast.success("تم إنشاء حسابك كمسوق بنجاح! 🎉", { duration: 5000 });
-          navigate("/marketer/dashboard");
-          return;
-        } else {
-          toast.error("حدث خطأ أثناء إنشاء الحساب: " + errorMsg);
-        }
         setIsLoading(false);
         return;
       }
-
-      const userId = data.user?.id || data.session?.user?.id;
-      if (!userId) {
-        toast.error("حدث خطأ أثناء إنشاء الحساب. يرجى المحاولة مرة أخرى.");
+      if (existingEmail) {
+        toast.error("البريد الإلكتروني مسجل بالفعل لحساب مسوق آخر. يمكنك تسجيل الدخول.");
         setIsLoading(false);
         return;
       }
 
       const referralCode = Math.random().toString(36).substring(2, 10).toUpperCase();
 
-      const { error: marketerError } = await supabase.from('marketers').upsert({
-        id: userId,
-        email: emailClean,
+      // Step 2: Try Supabase Auth signup (may fail due to SMTP)
+      let userId: string | null = null;
+      try {
+        const { data: authData, error: authError } = await supabase.auth.signUp({
+          email: emailClean,
+          password,
+        });
+
+        if (!authError && authData?.user?.id) {
+          userId = authData.user.id;
+        } else if (authError?.message.includes("already registered") || authError?.message.includes("User already exists")) {
+          // Try sign in if user already exists in auth
+          const { data: signInData } = await supabase.auth.signInWithPassword({ email: emailClean, password });
+          if (signInData?.user?.id) {
+            userId = signInData.user.id;
+          }
+        }
+      } catch (_) {
+        // Auth failed (e.g., SMTP timeout). We'll proceed without auth.
+      }
+
+      // Step 3: If we have a userId, insert directly into marketers
+      if (userId) {
+        const { error: mErr } = await supabase.from('marketers').upsert({
+          id: userId,
+          email: emailClean,
+          name_ar: nameAr.trim(),
+          name_en: nameEn.trim(),
+          phone: phoneClean,
+          referral_code: referralCode,
+        }, { onConflict: 'id' });
+
+        if (mErr) {
+          console.error("Marketer insert error:", mErr);
+          // Fall through to pending table
+        } else {
+          // Save session data locally for quick login
+          localStorage.setItem('suriix_marketer_id', userId);
+          localStorage.setItem('suriix_marketer_email', emailClean);
+          localStorage.setItem('suriix_marketer_name', nameAr.trim());
+          localStorage.setItem('suriix_marketer_ref', referralCode);
+          toast.success("تم إنشاء حسابك كمسوق بنجاح! 🎉", { duration: 4000 });
+          setTimeout(() => navigate("/marketer/dashboard"), 1000);
+          return;
+        }
+      }
+
+      // Step 4: Fallback — save to marketer_signups_pending
+      const { error: pendingErr } = await supabase.from('marketer_signups_pending').upsert({
+        auth_user_id: userId || null,
         name_ar: nameAr.trim(),
         name_en: nameEn.trim(),
+        email: emailClean,
         phone: phoneClean,
         referral_code: referralCode,
-      });
+      }, { onConflict: 'email' });
 
-      if (marketerError) {
-        console.error("Marketer save error:", marketerError);
-        toast.error("حدث خطأ أثناء حفظ بيانات المسوق: " + marketerError.message);
+      if (pendingErr) {
+        console.error("Pending insert error:", pendingErr);
+        toast.error("حدث خطأ أثناء حفظ البيانات: " + pendingErr.message);
         setIsLoading(false);
         return;
       }
 
-      toast.success("تم إنشاء حسابك كمسوق بنجاح! 🎉", { duration: 5000 });
-      navigate("/marketer/dashboard");
+      // Save locally and redirect
+      localStorage.setItem('suriix_marketer_email', emailClean);
+      localStorage.setItem('suriix_marketer_name', nameAr.trim());
+      localStorage.setItem('suriix_marketer_ref', referralCode);
+      localStorage.setItem('suriix_marketer_pending', 'true');
+
+      toast.success("تم تسجيل طلبك بنجاح! سيتم مراجعته والتواصل معك قريباً. 🎉", { duration: 5000 });
+      setTimeout(() => navigate("/marketer/dashboard"), 1200);
+
     } catch (error: any) {
       console.error("Signup Error:", error);
       toast.error("حدث خطأ أثناء إنشاء الحساب. يرجى المحاولة مرة أخرى.");
+    } finally {
       setIsLoading(false);
     }
   };
@@ -215,7 +221,7 @@ const MarketerSignup = () => {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="block w-full pl-3 pr-10 py-3 border border-gray-200 dark:border-white/10 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-600 bg-gray-50 dark:bg-white/5 focus:bg-white dark:focus:bg-white/10 transition-all"
-                    placeholder="+966 50 000 0000"
+                    placeholder="+967 7XX XXX XXX"
                     dir="ltr"
                     required
                   />
@@ -237,6 +243,11 @@ const MarketerSignup = () => {
                     required
                   />
                 </div>
+              </div>
+
+              <div className="flex items-start gap-2 p-3 bg-purple-50 dark:bg-purple-900/20 rounded-xl border border-purple-100 dark:border-purple-500/20">
+                <CheckCircle2 className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />
+                <p className="text-xs text-purple-700 dark:text-purple-300 font-medium">سيتم تفعيل حسابك فور اعتماده من قِبل الإدارة وتواصلنا معك.</p>
               </div>
 
               <button
