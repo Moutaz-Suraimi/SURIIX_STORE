@@ -40,6 +40,7 @@ const GettingStarted = lazy(() => import("./pages/static/GettingStarted"));
 const FreeTools = lazy(() => import("./pages/static/FreeTools"));
 const TechnicalPartners = lazy(() => import("./pages/static/TechnicalPartners"));
 const Updates = lazy(() => import("./pages/static/Updates"));
+const Pricing = lazy(() => import("./pages/static/Pricing"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -113,6 +114,7 @@ const App = () => {
                     <Route path="/tools" element={<FreeTools />} />
                     <Route path="/partners" element={<TechnicalPartners />} />
                     <Route path="/updates" element={<Updates />} />
+                    <Route path="/pricing" element={<Pricing />} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </Suspense>

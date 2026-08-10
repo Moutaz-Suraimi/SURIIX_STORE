@@ -1024,6 +1024,29 @@ const PublicStore = () => {
          />
       ) : (
          <>
+         {(() => {
+            try {
+              const str = localStorage.getItem('suriix_added_stores');
+              if (str) {
+                const list = JSON.parse(str);
+                const isOwner = slug ? list.some((s:any) => s.slug === slug) : list.length > 0;
+                if (isOwner) {
+                  return (
+                    <div className="bg-slate-900 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-sm font-bold relative z-[60] shadow-md border-b border-white/10" dir="rtl">
+                       <div className="flex items-center gap-2">
+                          <Eye className="w-4 h-4 text-emerald-400" />
+                          <span>أنت تقوم بمعاينة متجرك حالياً</span>
+                       </div>
+                       <button onClick={() => navigate('/dashboard')} className="bg-[#5B5EE5] text-white px-4 py-1.5 rounded-lg flex items-center gap-2 hover:bg-[#4a4ec4] transition shadow-sm">
+                          العودة للوحة التحكم
+                       </button>
+                    </div>
+                  );
+                }
+              }
+            } catch(e) {}
+            return null;
+         })()}
          {/* Top Header / Navbar */}
          <header className="bg-white sticky top-0 z-50 shadow-sm dark:bg-[#0f172a]">
         <div className="max-w-[1400px] mx-auto px-4 md:px-8 h-20 flex items-center justify-between gap-6">
