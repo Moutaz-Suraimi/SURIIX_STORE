@@ -13,6 +13,8 @@ import {
   Mail, Moon, Sun, Menu, X, ShieldCheck, CreditCard, ShoppingCart, ShoppingBag,
   Smile, FileText, Store, PenTool, Smartphone, RefreshCcw, LayoutGrid, Star, MessageCircle, Quote, Rocket
 } from "lucide-react";
+import FloatingNavbar from "../components/FloatingNavbar";
+
 
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
@@ -22,7 +24,6 @@ const fadeUp = {
 
 const Index = () => {
   const [isDark, setIsDark] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('suriix_theme');
@@ -47,80 +48,7 @@ const Index = () => {
     <div className="min-h-screen bg-[#fafafc] dark:bg-[#0f0f13] transition-colors duration-300 font-cairo overflow-x-hidden selection:bg-purple-200" dir="rtl">
       
       {/* ===== NAVBAR ===== */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-[#15151c]/80 backdrop-blur-md border-b border-gray-100 dark:border-white/5 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
-            {/* Logo */}
-            <div className="flex-shrink-0 flex items-center space-x-2 space-x-reverse">
-              <img src="/favicon.png" alt="Suriix Logo" className="w-9 h-9 object-contain" />
-              <span className="font-bold text-2xl tracking-tight text-gray-900 dark:text-white bg-clip-text">Suriix</span>
-            </div>
-
-            {/* Nav Links - Desktop */}
-            <div className="hidden md:flex space-x-8 space-x-reverse items-center justify-center flex-1">
-              <a href="#" className="relative text-purple-700 dark:text-purple-400 font-black hover:text-purple-800 dark:hover:text-purple-300 transition">
-                الرئيسية
-                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-8 h-[3px] bg-purple-600 dark:bg-purple-500 rounded-full" />
-              </a>
-              <a href="#features" className="text-gray-600 dark:text-gray-300 font-bold hover:text-purple-600 dark:hover:text-purple-400 transition">المميزات</a>
-              <a href="#pricing" className="text-gray-600 dark:text-gray-300 font-bold hover:text-purple-600 dark:hover:text-purple-400 transition">الأسعار</a>
-              <a href="#templates" className="text-gray-600 dark:text-gray-300 font-bold hover:text-purple-600 dark:hover:text-purple-400 transition">قوالب المتاجر</a>
-              <div className="relative group">
-                <button className="text-gray-600 dark:text-gray-300 font-bold hover:text-purple-600 dark:hover:text-purple-400 transition flex items-center gap-1.5 pt-1">
-                  المسوقين <ChevronDown className="w-4 h-4"/>
-                </button>
-                <div className="absolute top-full right-0 mt-2 w-48 bg-white dark:bg-[#1a1a24] border border-gray-100 dark:border-white/5 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden">
-                  <Link to="/marketer/login" className="block px-4 py-3 text-sm font-bold text-gray-700 dark:text-gray-300 hover:bg-purple-50 dark:hover:bg-white/5 hover:text-purple-700 dark:hover:text-purple-400 border-b border-gray-50 dark:border-white/5 dark:bg-[#0f172a]">
-                    تسجيل الدخول
-                  </Link>
-                  <Link to="/marketer/signup" className="block px-4 py-3 text-sm font-bold text-gray-700 dark:text-gray-300 hover:bg-purple-50 dark:hover:bg-white/5 hover:text-purple-700 dark:hover:text-purple-400 dark:bg-[#0f172a]">
-                    إنشاء حساب
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Buttons */}
-            <div className="flex items-center gap-3">
-              <button onClick={toggleTheme} className="w-10 h-10 flex items-center justify-center rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors" title="تغيير المظهر">
-                {isDark ? <Sun className="w-5 h-5"/> : <Moon className="w-5 h-5"/>}
-              </button>
-              <Link to="/create-store?mode=login" className="hidden sm:inline-flex text-gray-700 dark:text-gray-200 font-extrabold border border-gray-200 dark:border-white/10 hover:border-gray-300 dark:hover:border-white/20 hover:bg-gray-50 dark:hover:bg-white/5 transition px-6 py-2.5 rounded-xl text-sm dark:bg-[#0f172a]">
-                تسجيل الدخول
-              </Link>
-              <Link to="/create-store" className="hidden sm:inline-flex bg-gradient-to-r from-purple-600 to-fuchsia-500 hover:from-purple-700 hover:to-fuchsia-600 text-white px-8 py-2.5 rounded-xl font-bold shadow-md hover:shadow-lg transition-all duration-300 text-sm">
-                ابدأ الآن
-              </Link>
-              {/* Mobile hamburger */}
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300"
-              >
-                {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile Menu */}
-          {isMobileMenuOpen && (
-            <div className="md:hidden border-t border-gray-100 dark:border-white/5 py-4 space-y-1">
-              <a href="#" className="block px-4 py-3 text-sm font-bold text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-white/5 rounded-xl">الرئيسية</a>
-              <a href="#features" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-3 text-sm font-bold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 rounded-xl">المميزات</a>
-              <a href="#pricing" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-3 text-sm font-bold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 rounded-xl">الأسعار</a>
-              <a href="#templates" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-3 text-sm font-bold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 rounded-xl">قوالب المتاجر</a>
-              <div className="pt-2 pb-1 border-t border-gray-100 dark:border-white/5 mt-2">
-                <p className="px-4 py-1 text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">نظام المسوقين</p>
-                <Link to="/marketer/login" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2.5 text-sm font-bold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 rounded-xl">تسجيل الدخول كمسوق</Link>
-                <Link to="/marketer/signup" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2.5 text-sm font-bold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 rounded-xl">إنشاء حساب مسوق</Link>
-              </div>
-              <div className="border-t border-gray-100 dark:border-white/5 pt-3 mt-3 flex flex-col gap-2 px-4">
-                <Link to="/create-store?mode=login" onClick={() => setIsMobileMenuOpen(false)} className="w-full text-center py-3 font-bold text-sm border border-gray-200 dark:border-white/10 rounded-xl text-gray-700 dark:text-gray-200">تسجيل الدخول</Link>
-                <Link to="/create-store" onClick={() => setIsMobileMenuOpen(false)} className="w-full text-center py-3 font-bold text-sm bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white rounded-xl">ابدأ الآن</Link>
-              </div>
-            </div>
-          )}
-        </div>
-      </nav>
+      <FloatingNavbar isDark={isDark} toggleTheme={toggleTheme} />
 
       {/* ===== HERO SECTION ===== */}
       <section className="relative overflow-hidden min-h-screen flex items-center bg-[#fafafa] dark:bg-[#0f0f13]">
