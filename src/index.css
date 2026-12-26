@@ -489,3 +489,10 @@ button, a, input, select, textarea {
 [class*="shadow-indigo"], [class*="shadow-blue"], [class*="shadow-violet"] {
   box-shadow: none !important;
 }
+
+[class*="bg-clip-text"] {
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  color: hsl(var(--primary)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
