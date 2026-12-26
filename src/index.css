@@ -468,3 +468,24 @@
 button, a, input, select, textarea {
   -webkit-tap-highlight-color: transparent;
 }
+
+
+/* Normalize older one-off indigo brand values used by legacy dashboard screens. */
+[class*="bg-[#5B5EE5]"], [class*="bg-[#4F46E5]"], [class*="bg-[#4043b3]"] {
+  background-color: hsl(var(--primary)) !important;
+}
+[class*="text-[#5B5EE5]"], [class*="text-[#4F46E5]"] {
+  color: hsl(var(--primary)) !important;
+}
+[class*="border-[#5B5EE5]"], [class*="border-[#4F46E5]"] {
+  border-color: hsl(var(--primary) / 0.2) !important;
+}
+[class*="bg-indigo-"], [class*="bg-fuchsia-"] {
+  background-color: hsl(var(--primary) / 0.08) !important;
+}
+[class*="text-indigo-"], [class*="text-fuchsia-"] {
+  color: hsl(var(--primary)) !important;
+}
+[class*="shadow-indigo"], [class*="shadow-blue"], [class*="shadow-violet"] {
+  box-shadow: none !important;
+}
