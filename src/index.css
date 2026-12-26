@@ -337,3 +337,44 @@
 }
 
 
+
+
+/* Unslop visual pass — restrained surfaces, one brand accent, purposeful motion. */
+:root {
+  --primary: 270 98% 19%;
+  --ring: 270 98% 19%;
+  --neon-purple: 270 98% 19%;
+  --neon-violet: 270 98% 19%;
+  --neon-blue: 270 98% 19%;
+  --glow-purple: 270 98% 19%;
+  --accent: 270 98% 19%;
+}
+.dark {
+  --primary: 278 38% 72%;
+  --ring: 278 38% 72%;
+  --neon-purple: 278 38% 72%;
+  --neon-violet: 278 38% 72%;
+  --neon-blue: 278 38% 72%;
+  --glow-purple: 278 38% 72%;
+  --accent: 278 38% 72%;
+}
+.neon-glow, .neon-glow-strong, .neon-text, .neon-border {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.gradient-text, .gradient-icon-box, .gradient-purple {
+  background-image: none !important;
+}
+.gradient-text {
+  color: hsl(var(--foreground)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.card-3d:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
