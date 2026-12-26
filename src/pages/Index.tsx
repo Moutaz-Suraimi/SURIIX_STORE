@@ -51,12 +51,8 @@ const Index = () => {
       <FloatingNavbar isDark={isDark} toggleTheme={toggleTheme} />
 
       {/* ===== HERO SECTION ===== */}
-      <section className="relative overflow-hidden min-h-screen flex items-center bg-[#fafafa] dark:bg-[#0f0f13]">
-        {/* Background Gradients */}
-        <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-purple-200/40 rounded-full blur-[140px] -z-10" />
-        <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-fuchsia-200/30 rounded-full blur-[100px] -z-10" />
-        <div className="absolute left-0 top-0 h-full w-1/3 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTEgMWgxOGQxIDEgMCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlN2U1ZTQiIHN0cm9rZS13aWR0aD0iMSIvPjwvc3ZnPg==')] opacity-30 -z-20 pointer-events-none fade-out-right"></div>
-        <div className="absolute right-0 top-0 h-full w-1/3 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTEgMWgxOGQxIDEgMCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlN2U1ZTQiIHN0cm9rZS13aWR0aD0iMSIvPjwvc3ZnPg==')] opacity-30 -z-20 pointer-events-none fade-out-left"></div>
+      <section className="relative overflow-hidden min-h-screen flex items-center bg-[#fafafa] dark:bg-[#111112]">
+
 
         <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 relative w-full pt-24 sm:pt-32 pb-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
@@ -68,9 +64,9 @@ const Index = () => {
               transition={{ duration: 1, ease: "easeOut" }}
               className="relative hidden lg:flex items-center justify-center order-2 w-full"
             >
-              <div className="relative w-full max-w-[480px] aspect-[4/4.5] rounded-[3rem] p-3 bg-white/40 dark:bg-white/5 backdrop-blur-2xl shadow-[0_40px_100px_-20px_rgba(168,85,247,0.4)] border border-white/60 dark:border-white/10 animate-[float_6s_ease-in-out_infinite] group">
+              <div className="relative w-full max-w-[480px] aspect-[4/4.5] rounded-[3rem] p-3 bg-white dark:bg-[#19191b] border border-black/10 dark:border-white/10 shadow-sm group">
                 {/* Glow behind */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-fuchsia-500/20 rounded-[3rem] -z-10 group-hover:opacity-100 transition-opacity duration-700" />
+                
                 
                 {/* Main Image Container */}
                 <div className="relative w-full h-full rounded-[2.5rem] overflow-hidden bg-white dark:bg-[#15151c] shadow-inner border border-gray-50 dark:border-white/5">
@@ -89,7 +85,7 @@ const Index = () => {
                 </div>
 
                 {/* Floating Badge Overlay */}
-                <div className="absolute -bottom-6 -left-6 bg-white dark:bg-[#1a1a24] p-4 rounded-2xl shadow-2xl shadow-purple-900/20 border border-gray-100 dark:border-white/5 flex items-center gap-4 z-20 animate-[float_5s_ease-in-out_infinite_1.5s]">
+                <div className="absolute -bottom-6 -left-6 bg-white dark:bg-[#232325] p-4 rounded-xl border border-black/10 dark:border-white/10 shadow-sm flex items-center gap-4 z-20 ">
                    <div className="w-12 h-12 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-500 dark:text-emerald-400 rounded-2xl flex justify-center items-center shrink-0">
                      <CheckCircle2 className="w-6 h-6" />
                    </div>
@@ -100,7 +96,7 @@ const Index = () => {
                 </div>
 
                 {/* Second Floating Badge */}
-                <div className="absolute top-12 -right-8 bg-white dark:bg-[#1a1a24] py-3 px-5 rounded-full shadow-xl shadow-fuchsia-900/10 border border-gray-100 dark:border-white/5 flex items-center justify-between gap-3 z-20 animate-[float_4s_ease-in-out_infinite_0.5s]">
+                <div className="absolute top-12 -right-8 bg-white dark:bg-[#1a1a24] py-3 px-5 rounded-full shadow-xl shadow-fuchsia-900/10 border border-gray-100 dark:border-white/5 flex items-center justify-between gap-3 z-20 ">
                    <span className="font-extrabold text-gray-900 dark:text-white text-sm">إدارة احترافية</span>
                    <div className="w-6 h-6 bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 rounded-full flex justify-center items-center">
                      <Sparkles className="w-3 h-3" />
@@ -126,11 +122,10 @@ const Index = () => {
 
               {/* Heading */}
               <div className="w-full text-right">
-                <h1 className="text-[32px] sm:text-[44px] md:text-5xl lg:text-[70px] font-extrabold text-slate-900 leading-[1.25] tracking-tight dark:text-white pb-3">
+                <h1 className="text-[32px] sm:text-[44px] md:text-5xl lg:text-[70px] font-semibold text-slate-900 leading-[1.35] dark:text-white pb-3">
                   أنشئ متجرك الذكي
                   <br />
-                  <span className="text-[#a855f7]">في دقائق، وابدأ</span>
-                  {" "}<span className="text-[#a855f7]">البيع باحترافية.</span>
+                  <span className="text-[#3A015E] dark:text-[#c9a7df]">في دقائق، وابدأ البيع باحترافية.</span>
                 </h1>
               </div>
 
@@ -150,8 +145,8 @@ const Index = () => {
                 </a>
                 <Link
                   to="/create-store"
-                  className="w-full sm:w-auto inline-flex justify-center items-center gap-3 bg-fuchsia-500 hover:bg-fuchsia-600 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-[0_10px_30px_rgba(217,70,239,0.35)] transition-all duration-300 hover:shadow-[0_15px_40px_rgba(217,70,239,0.45)] hover:-translate-y-1"
-                  style={{ background: 'linear-gradient(90deg, #b04bf6, #bf5afe)' }}
+                  className="w-full sm:w-auto inline-flex justify-center items-center gap-3 bg-[#3A015E] hover:bg-[#4a0873] text-white px-8 py-4 rounded-xl font-semibold text-base transition-colors duration-150"
+                  
                 >
                   <span>ابدأ تجربتك مجاناً الآن</span>
                   <ArrowLeft className="w-5 h-5 mx-1" />
@@ -165,7 +160,7 @@ const Index = () => {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
-            className="hidden md:flex w-full max-w-[1200px] mx-auto h-[550px] mt-16 bg-white rounded-3xl border border-gray-100 flex-row overflow-hidden z-20 shadow-[0_40px_100px_rgba(139,92,246,0.15)] relative dark:bg-[#0f172a] dark:border-slate-800"
+            className="hidden md:flex w-full max-w-[1200px] mx-auto h-[550px] mt-16 bg-white rounded-3xl border border-gray-100 flex-row overflow-hidden z-20 shadow-sm relative dark:bg-[#0f172a] dark:border-slate-800"
           >
             {/* Sidebar (Left edge) */}
             <div className="w-[180px] border-r-0 border-l border-gray-100 bg-white flex flex-col py-6 gap-2 z-10 shrink-0 relative dark:bg-[#0f172a] dark:border-slate-800">
@@ -215,7 +210,7 @@ const Index = () => {
                          </div>
                       </div>
 
-                      <div className="flex-1 bg-gradient-to-b from-purple-600 to-[#5B5EE5] rounded-3xl p-6 flex flex-col text-white shadow-xl relative overflow-hidden" style={{ direction: 'rtl' }}>
+                      <div className="flex-1 bg-[#3A015E] rounded-2xl p-6 flex flex-col text-white shadow-xl relative overflow-hidden" style={{ direction: 'rtl' }}>
                         <div className="absolute -top-16 -right-16 w-48 h-48 bg-white/10 rounded-full blur-3xl pointer-events-none" />
                         
                         <div className="flex justify-between items-center mb-6 z-10">
@@ -248,7 +243,7 @@ const Index = () => {
                             <p className="text-[10px] text-purple-200">إجمالي المبيعات</p>
                           </div>
                           <div className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
-                            <span className="text-amber-400 font-bold text-xs">⭐</span>
+                            <span className="text-white/80 font-semibold text-xs">S</span>
                           </div>
                         </div>
                       </div>
