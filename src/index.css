@@ -439,7 +439,9 @@
 /* Neutralize legacy AI-style gradients, neon accents and decorative glows. */
 [class*="bg-gradient-to-"] {
   background-image: none !important;
-  background-color: hsl(var(--card)) !important;
+}
+[class*="bg-gradient-to-"][class*="text-white"] {
+  background-color: hsl(var(--primary)) !important;
 }
 [class*="from-purple-"], [class*="via-purple-"], [class*="to-purple-"],
 [class*="from-violet-"], [class*="via-violet-"], [class*="to-violet-"],
