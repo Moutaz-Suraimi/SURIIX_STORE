@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
 import {
   Store,
-  Sparkles,
+
   ArrowRight,
   ArrowLeft,
   Upload,
@@ -22,7 +22,7 @@ import {
   LogIn,
   Eye,
   EyeOff,
-  Wand2,
+
   Rocket,
   Facebook,
   Zap
