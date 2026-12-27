@@ -9,7 +9,7 @@ import {
   ArrowLeft,
   CheckCircle2,
   Home, Package, BarChart3, Users, Settings, LogOut, ArrowUpRight, 
-  ChevronDown, Headphones, Watch, Briefcase, Sparkles, Clock, Code2, Headset,
+  ChevronDown, Headphones, Watch, Briefcase, Clock, Code2, Headset,
   Mail, Moon, Sun, Menu, X, ShieldCheck, CreditCard, ShoppingCart, ShoppingBag,
   Smile, FileText, Store, PenTool, Smartphone, RefreshCcw, LayoutGrid, Star, MessageCircle, Quote, Rocket
 } from "lucide-react";
@@ -99,7 +99,7 @@ const Index = () => {
                 <div className="absolute top-12 -right-8 bg-white dark:bg-[#1a1a24] py-3 px-5 rounded-full shadow-xl shadow-fuchsia-900/10 border border-gray-100 dark:border-white/5 flex items-center justify-between gap-3 z-20 ">
                    <span className="font-extrabold text-gray-900 dark:text-white text-sm">إدارة احترافية</span>
                    <div className="w-6 h-6 bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 rounded-full flex justify-center items-center">
-                     <Sparkles className="w-3 h-3" />
+                     <Store className="w-3 h-3" />
                    </div>
                 </div>
               </div>
@@ -117,7 +117,7 @@ const Index = () => {
                 className="inline-flex items-center gap-2 bg-[#f6f2fe] text-purple-700 px-5 py-2.5 rounded-full text-xs font-bold font-display tracking-tight"
               >
                 <span>منصة متكاملة للتجارة الإلكترونية</span>
-                <Sparkles className="w-4 h-4 fill-purple-600 text-purple-600" />
+                <Store className="w-4 h-4 fill-purple-600 text-purple-600" />
               </div>
 
               {/* Heading */}
@@ -140,7 +140,7 @@ const Index = () => {
                   href="#features"
                   className="w-full sm:w-auto flex justify-center items-center gap-2 bg-white dark:bg-[#1a1a24] text-purple-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 px-8 py-4 rounded-xl font-bold text-lg shadow-sm hover:shadow-md transition-all duration-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                 >
-                  <Sparkles className="w-5 h-5 text-purple-600" />
+                  <Store className="w-5 h-5 text-purple-600" />
                   <span>استعراض المميزات</span>
                 </a>
                 <Link
@@ -215,7 +215,7 @@ const Index = () => {
                         
                         <div className="flex justify-between items-center mb-6 z-10">
                           <h3 className="font-extrabold text-lg flex items-center gap-2">
-                             أداء متجرك <Sparkles className="w-5 h-5 text-purple-200" /> 
+                             أداء متجرك <Store className="w-5 h-5 text-purple-200" /> 
                           </h3>
                         </div>
 
@@ -434,7 +434,7 @@ const Index = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <span className="text-purple-600 font-extrabold bg-purple-50 dark:bg-purple-900/30 px-5 py-2 rounded-full text-sm inline-flex items-center justify-center gap-2 mb-5 border border-purple-100 dark:border-purple-800/40 shadow-sm">
-              <Sparkles className="w-4 h-4" /> لماذا Suriix ؟
+              <Store className="w-4 h-4" /> لماذا Suriix ؟
             </span>
             <h2 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white mb-6 leading-tight tracking-tight">
               كل ما تحتاجه لبناء<br />
@@ -899,9 +899,9 @@ const Index = () => {
 
               {/* LEFT FLOATING ELEMENTS (Simulating the 3D icons) */}
               <div className="absolute left-[5%] xl:left-[10%] top-1/2 -translate-y-1/2 w-[200px] h-[200px] pointer-events-none hidden md:block">
-                 {/* Floating Sparkle/Star */}
+                 {/* Store identity icon */}
                  <div className="absolute top-0 left-10 text-purple-400 rotate-12 drop-shadow-lg opacity-80">
-                    <Sparkles className="w-8 h-8" fill="currentColor" />
+                    <Store className="w-8 h-8" fill="currentColor" />
                  </div>
                  {/* Floating Chart Card */}
                  <div className="absolute top-6 right-0 bg-white/80 dark:bg-[#252532]/80 backdrop-blur-md p-3 rounded-2xl shadow-xl border border-white dark:border-white/10 -rotate-12 transition-transform duration-500 hover:rotate-0">
@@ -918,8 +918,7 @@ const Index = () => {
                        <div className="w-16 h-4 bg-white/50 dark:bg-white/10 rounded-[100%]" />
                     </div>
                     {/* Placeholder for Brain */}
-                    <div className="absolute bottom-6 w-20 h-20 rounded-full bg-gradient-to-br from-purple-400 to-fuchsia-600 blur-[2px] opacity-40 mix-blend-multiply dark:mix-blend-screen" />
-                    <Star className="absolute bottom-10 w-16 h-16 text-purple-500/80 fill-current drop-shadow-2xl" />
+                    <Package className="absolute bottom-8 w-12 h-12 text-purple-700 dark:text-purple-300" />
                  </div>
               </div>
 
