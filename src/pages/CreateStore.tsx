@@ -543,7 +543,7 @@ const CreateStore = () => {
             </div>
             <div className="w-px h-12 bg-slate-100 dark:bg-white/10" />
             <div className="flex flex-col items-center justify-center text-center flex-1">
-              <div className="w-9 h-9 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center mb-2"><Sparkles className="w-4 h-4" /></div>
+              <div className="w-9 h-9 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center mb-2"><MessageSquare className="w-4 h-4" /></div>
               <span className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">دعم 24/7</span>
               <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-300">نحن هنا لمساعدتك</span>
             </div>
@@ -568,7 +568,7 @@ const CreateStore = () => {
                 <div className="relative">
                   <input type={showCreatePassword ? 'text' : 'password'} value={authPassword} onChange={e => setAuthPassword(e.target.value)} placeholder="••••••••" className="w-full bg-white dark:bg-black/30 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3.5 pr-20 pl-11 text-sm font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-purple-500 tracking-widest transition-all text-left" dir="ltr" />
                   <Lock className="w-5 h-5 text-purple-600 absolute right-3.5 top-3.5" />
-                  {authMode === "register" && (<button type="button" onClick={handleGeneratePassword} title="اقتراح كلمة مرور قوية" className="absolute right-11 top-3.5 text-[#5B5EE5] hover:text-[#4a4ec4] transition-colors" tabIndex={-1}><Wand2 className="w-5 h-5" /></button>)}
+                  {authMode === "register" && (<button type="button" onClick={handleGeneratePassword} title="اقتراح كلمة مرور قوية" className="absolute right-11 top-3.5 text-[#5B5EE5] hover:text-[#4a4ec4] transition-colors" tabIndex={-1}><Lock className="w-5 h-5" /></button>)}
                   <button type="button" onClick={() => setShowCreatePassword(v => !v)} className="absolute left-3.5 top-3.5 text-purple-400 hover:text-purple-700 dark:hover:text-white transition-colors" tabIndex={-1}>{showCreatePassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}</button>
                 </div>
                 {authMode === "register" && (
@@ -664,7 +664,7 @@ const CreateStore = () => {
       {step >= 2 && step <= 6 && (
         <div className="w-full max-w-[64rem]">
           <div className="flex items-center justify-between mb-8 px-4">
-            <div className="flex items-center gap-2"><Sparkles className="w-5 h-5 text-primary" /><span className="font-black text-slate-900 dark:text-white text-lg">Suriix <span className="text-slate-400 text-sm font-medium dark:text-slate-300">STUDIO</span></span></div>
+            <div className="flex items-center gap-2"><MessageSquare className="w-5 h-5 text-primary" /><span className="font-black text-slate-900 dark:text-white text-lg">Suriix <span className="text-slate-400 text-sm font-medium dark:text-slate-300">STUDIO</span></span></div>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 px-3 py-1.5 rounded-full"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />متصل: gravity</div>
               <button onClick={() => setStep(1)} className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-800 dark:hover:text-white border border-slate-200 dark:border-slate-800 px-3 py-1.5 rounded-full transition-colors cursor-pointer bg-white/50 dark:bg-transparent dark:text-white">إلغاء التجربة <span>×</span></button>
@@ -1008,7 +1008,7 @@ const CreateStore = () => {
                       {/* Tip Card */}
                       <div className="bg-primary/10 dark:bg-primary/100/10 border border-indigo-100 dark:border-primary/20 rounded-[28px] p-6 text-center shadow-lg shadow-indigo-500/5">
                         <div className="inline-flex items-center gap-2 text-primary dark:text-indigo-400 font-black text-sm mb-3">
-                          نصيحة <Sparkles className="w-4 h-4" />
+                          نصيحة <MessageSquare className="w-4 h-4" />
                         </div>
                         <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-bold">
                           كلما أضفت وسائل تواصل أكثر، زادت فرص تواصل العملاء معك وزيادة مبيعاتك

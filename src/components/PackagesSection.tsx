@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Star, MessageCircle, Sparkles, ArrowRight } from "lucide-react";
+import { Check, Star, MessageCircle, ArrowRight } from "lucide-react";
 import { useLocation, Link } from "react-router-dom";
 import ScrollReveal from "./ScrollReveal";
 
@@ -348,7 +348,7 @@ const Badge = ({ text, type }: { text: string; type?: "popular" | "bestseller" }
       animate={{ scale: 1, opacity: 1 }}
       className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-white shadow-lg ${gradientClass} border border-white/10`}
     >
-      <Star className="w-3.5 h-3.5 fill-current text-white text-2xs" />
+      <Check className="w-3.5 h-3.5" />
       <span>{text}</span>
     </motion.span>
   );
@@ -395,7 +395,7 @@ const PricingHeader = ({ lang, isDedicatedPage }: { lang: LangKey; isDedicatedPa
           viewport={{ once: true }}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-primary/20 text-xs font-bold text-primary mb-5"
         >
-          <Sparkles className="w-3.5 h-3.5 text-primary" />
+          <Check className="w-3.5 h-3.5 text-primary" />
           {badgeLabel}
         </motion.span>
 
