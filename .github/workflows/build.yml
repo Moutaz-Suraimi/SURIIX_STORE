@@ -2,6 +2,7 @@ name: Build Suriix Store
 on:
   push:
     branches:
+      - main
       - design/full-store-brand-system
   pull_request:
     branches:
