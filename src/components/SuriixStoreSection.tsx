@@ -10,12 +10,12 @@ import {
   Search,
   Zap,
   Shirt,
-  Sparkles,
+  ShoppingBag,
   Headphones,
   Coffee,
   Grid,
   FileText,
-  Wand2,
+  Settings,
   Store,
   ArrowRight,
   ArrowLeft,
@@ -94,7 +94,7 @@ const CONTENT = {
       desc: "ننشئ لك متجراً احترافياً مناسباً لنشاطك خلال دقائق",
       items: [
         { label: "أزياء وملابس", icon: Shirt },
-        { label: "عطور ومستحضرات تجميل", icon: Sparkles },
+        { label: "عطور ومستحضرات تجميل", icon: ShoppingBag },
         { label: "إلكترونيات", icon: Headphones },
         { label: "مطاعم وكافيهات", icon: Coffee },
         { label: "وغيرها الكثير", icon: Grid },
@@ -113,7 +113,7 @@ const CONTENT = {
           num: "2",
           title: "نقوم بإنشاء متجرك",
           desc: "نقوم بإنشاء متجر احترافي مخصص لنشاطك بشكل تلقائي.",
-          icon: Wand2,
+          icon: Settings,
         },
         {
           num: "3",
@@ -192,7 +192,7 @@ const CONTENT = {
       desc: "We build a professional store tailored to your niche in minutes",
       items: [
         { label: "Fashion & Clothing", icon: Shirt },
-        { label: "Perfumes & Cosmetics", icon: Sparkles },
+        { label: "Perfumes & Cosmetics", icon: ShoppingBag },
         { label: "Electronics", icon: Headphones },
         { label: "Restaurants & Cafes", icon: Coffee },
         { label: "And Much More", icon: Grid },
@@ -211,7 +211,7 @@ const CONTENT = {
           num: "2",
           title: "We Build Your Store",
           desc: "We automatically generate a fully customized professional store for your brand.",
-          icon: Wand2,
+          icon: Settings,
         },
         {
           num: "3",
@@ -290,7 +290,7 @@ const CONTENT = {
       desc: "我们将在几分钟内为您量身定制符合您商业方向的专业店铺",
       items: [
         { label: "时尚女装与鞋服", icon: Shirt },
-        { label: "美妆护肤与香水", icon: Sparkles },
+        { label: "美妆护肤与香水", icon: ShoppingBag },
         { label: "数码电子与配件", icon: Headphones },
         { label: "轻餐茶饮与咖啡", icon: Coffee },
         { label: "以及更多行业", icon: Grid },
@@ -309,7 +309,7 @@ const CONTENT = {
           num: "2",
           title: "自动为您生成建站",
           desc: "我们根据您的品牌形象，极速自动化搭建定制出一套精美的交易独立站。",
-          icon: Wand2,
+          icon: Settings,
         },
         {
           num: "3",
