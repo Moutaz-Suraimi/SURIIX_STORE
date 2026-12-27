@@ -116,14 +116,14 @@ const Index = () => {
               <div
                 className="inline-flex items-center gap-2 bg-[#f6f2fe] text-purple-700 px-5 py-2.5 rounded-full text-xs font-bold font-display tracking-tight"
               >
-                <span>الجيل الجديد للتجارة الذكية</span>
+                <span>منصة متكاملة للتجارة الإلكترونية</span>
                 <Sparkles className="w-4 h-4 fill-purple-600 text-purple-600" />
               </div>
 
               {/* Heading */}
               <div className="w-full text-right">
                 <h1 className="text-[32px] sm:text-[44px] md:text-5xl lg:text-[70px] font-semibold text-slate-900 leading-[1.35] dark:text-white pb-3">
-                  أنشئ متجرك الذكي
+                  أنشئ متجرك الإلكتروني
                   <br />
                   <span className="text-[#3A015E] dark:text-[#c9a7df]">في دقائق، وابدأ البيع باحترافية.</span>
                 </h1>

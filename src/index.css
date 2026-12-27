@@ -378,3 +378,121 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Suriix Store brand system — consistent commerce UI across public pages and dashboards. */
+:root {
+  --background: 0 0% 99%;
+  --foreground: 240 6% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 6% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 6% 10%;
+  --primary: 278 98% 19%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 5% 96%;
+  --secondary-foreground: 240 6% 12%;
+  --muted: 240 5% 96%;
+  --muted-foreground: 240 4% 42%;
+  --accent: 278 35% 95%;
+  --accent-foreground: 278 98% 19%;
+  --border: 240 5% 89%;
+  --input: 240 5% 89%;
+  --ring: 278 98% 19%;
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 240 6% 10%;
+  --sidebar-primary: 278 98% 19%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 278 35% 96%;
+  --sidebar-accent-foreground: 278 98% 19%;
+  --sidebar-border: 240 5% 90%;
+  --sidebar-ring: 278 98% 19%;
+}
+.dark {
+  --background: 240 5% 8%;
+  --foreground: 0 0% 96%;
+  --card: 240 5% 11%;
+  --card-foreground: 0 0% 96%;
+  --popover: 240 5% 11%;
+  --popover-foreground: 0 0% 96%;
+  --primary: 278 42% 70%;
+  --primary-foreground: 240 5% 8%;
+  --secondary: 240 4% 16%;
+  --secondary-foreground: 0 0% 95%;
+  --muted: 240 4% 16%;
+  --muted-foreground: 240 4% 67%;
+  --accent: 278 20% 18%;
+  --accent-foreground: 278 45% 82%;
+  --border: 240 4% 20%;
+  --input: 240 4% 20%;
+  --ring: 278 42% 70%;
+  --sidebar-background: 240 5% 10%;
+  --sidebar-foreground: 0 0% 96%;
+  --sidebar-primary: 278 42% 70%;
+  --sidebar-primary-foreground: 240 5% 8%;
+  --sidebar-accent: 240 4% 16%;
+  --sidebar-accent-foreground: 0 0% 96%;
+  --sidebar-border: 240 4% 20%;
+  --sidebar-ring: 278 42% 70%;
+}
+
+/* Neutralize legacy AI-style gradients, neon accents and decorative glows. */
+[class*="bg-gradient-to-"] {
+  background-image: none !important;
+}
+[class*="bg-gradient-to-"][class*="text-white"] {
+  background-color: hsl(var(--primary)) !important;
+}
+[class*="from-purple-"], [class*="via-purple-"], [class*="to-purple-"],
+[class*="from-violet-"], [class*="via-violet-"], [class*="to-violet-"],
+[class*="from-fuchsia-"], [class*="via-fuchsia-"], [class*="to-fuchsia-"],
+[class*="from-blue-"], [class*="via-blue-"], [class*="to-blue-"] {
+  --tw-gradient-from: transparent !important;
+  --tw-gradient-via: transparent !important;
+  --tw-gradient-to: transparent !important;
+}
+[class*="text-purple-"], [class*="text-violet-"], [class*="text-fuchsia-"] {
+  color: hsl(var(--primary)) !important;
+}
+[class*="border-purple-"], [class*="border-violet-"], [class*="border-fuchsia-"] {
+  border-color: hsl(var(--primary) / 0.18) !important;
+}
+[class*="bg-purple-"], [class*="bg-violet-"], [class*="bg-fuchsia-"] {
+  background-color: hsl(var(--primary) / 0.07) !important;
+}
+[class*="shadow-purple"], [class*="shadow-violet"], [class*="shadow-fuchsia"],
+.neon-glow, .neon-glow-strong, .neon-text, .neon-border {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* Normalize older one-off indigo brand values used by legacy dashboard screens. */
+[class*="bg-[#5B5EE5]"], [class*="bg-[#4F46E5]"], [class*="bg-[#4043b3]"] {
+  background-color: hsl(var(--primary)) !important;
+}
+[class*="text-[#5B5EE5]"], [class*="text-[#4F46E5]"] {
+  color: hsl(var(--primary)) !important;
+}
+[class*="border-[#5B5EE5]"], [class*="border-[#4F46E5]"] {
+  border-color: hsl(var(--primary) / 0.2) !important;
+}
+[class*="bg-indigo-"], [class*="bg-fuchsia-"] {
+  background-color: hsl(var(--primary) / 0.08) !important;
+}
+[class*="text-indigo-"], [class*="text-fuchsia-"] {
+  color: hsl(var(--primary)) !important;
+}
+[class*="shadow-indigo"], [class*="shadow-blue"], [class*="shadow-violet"] {
+  box-shadow: none !important;
+}
+
+[class*="bg-clip-text"] {
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  color: hsl(var(--primary)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
